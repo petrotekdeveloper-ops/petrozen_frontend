@@ -38,6 +38,13 @@ export default function Footer() {
                 Products
               </Link>
               <Link
+                href="/blog"
+                data-testid="link-footer-blog"
+                className="text-white/75 hover:text-white"
+              >
+                Blog
+              </Link>
+              <Link
                 href="/certifications"
                 data-testid="link-footer-certifications"
                 className="text-white/75 hover:text-white"
