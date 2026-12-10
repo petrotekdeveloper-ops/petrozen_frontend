@@ -10,6 +10,9 @@ const Subcategory = lazy(() => import("@/pages/product/subcategory"));
 const Product = lazy(() => import("@/pages/product/product"));
 const Contact = lazy(() => import("@/pages/contact"));
 const Privacy = lazy(() => import("@/pages/privacy"));
+const BlogIndex = lazy(() => import("@/pages/blog/index"));
+const BlogPost = lazy(() => import("@/pages/blog/post"));
+const BlogPreview = lazy(() => import("@/pages/blog/preview"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const AdminLogin = lazy(() => import("@/pages/admin/login"));
@@ -25,6 +28,7 @@ const AdminChatbotServiceQuestions = lazy(() => import("@/pages/admin/chat_manag
 const AdminChatbotQuoteQuestions = lazy(() => import("@/pages/admin/chat_management/chatbot-quote-questions"));
 const AdminBrands = lazy(() => import("@/pages/admin/brands"));
 const AdminBlogs = lazy(() => import("@/pages/admin/blogs"));
+const AdminBlogEditor = lazy(() => import("@/pages/admin/blog-editor"));
 const ChatbotWidget = lazy(() => import("@/components/chatbot/ChatbotWidget"));
 const Toaster = lazy(() => import("@/components/ui/toaster").then((m) => ({ default: m.Toaster })));
 
@@ -49,6 +53,9 @@ function GA4PageView() {
   useEffect(() => {
     let cancelled = false;
     let retries = 0;
+
+    // Admin preview pages are not real visits.
+    if (location.startsWith("/preview")) return undefined;
 
     const send = () => {
       if (cancelled) return;
@@ -89,6 +96,9 @@ function Router() {
           <Route path="/products/:categorySlug/:subcategorySlug" component={Product} />
           <Route path="/products/:categorySlug" component={Subcategory} />
           <Route path="/products" component={Category} />
+          <Route path="/preview/blog" component={BlogPreview} />
+          <Route path="/blog/:slug" component={BlogPost} />
+          <Route path="/blog" component={BlogIndex} />
           <Route path="/contact" component={Contact} />
           <Route path="/privacy" component={Privacy} />
           <Route path="/admin/login" component={AdminLogin} />
@@ -102,6 +112,8 @@ function Router() {
           <Route path="/admin/chatbot-service-questions" component={AdminChatbotServiceQuestions} />
           <Route path="/admin/chatbot-quote-questions" component={AdminChatbotQuoteQuestions} />
           <Route path="/admin/brands" component={AdminBrands} />
+          <Route path="/admin/blogs/new" component={AdminBlogEditor} />
+          <Route path="/admin/blogs/:id/edit" component={AdminBlogEditor} />
           <Route path="/admin/blogs" component={AdminBlogs} />
           <Route path="/admin/seo" component={AdminSeo} />
           <Route component={NotFound} />
